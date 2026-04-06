@@ -1,0 +1,168 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "GeneralSans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 200 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* ArtExpress dark luxury palette - dark mode always on */
+    /* Near-black background: #0B0B0C → oklch ~0.085 0 0 */
+    --background: 0.085 0 0;
+    /* Off-white foreground: #F2F2F2 → oklch ~0.96 0 0 */
+    --foreground: 0.96 0 0;
+    /* Card surface: #101012 → oklch ~0.10 0 0 */
+    --card: 0.1 0 0;
+    --card-foreground: 0.96 0 0;
+    /* Popover: #141416 → oklch ~0.115 0 0 */
+    --popover: 0.115 0 0;
+    --popover-foreground: 0.96 0 0;
+    /* Primary = gold accent: #D4AF37 → oklch ~0.73 0.13 85 */
+    --primary: 0.73 0.13 85;
+    --primary-foreground: 0.085 0 0;
+    /* Secondary = dark surface */
+    --secondary: 0.145 0 0;
+    --secondary-foreground: 0.96 0 0;
+    /* Muted text: #8E8E8E → oklch ~0.60 0 0 */
+    --muted: 0.145 0 0;
+    --muted-foreground: 0.6 0 0;
+    /* Accent = slightly lighter gold */
+    --accent: 0.145 0 0;
+    --accent-foreground: 0.73 0.13 85;
+    /* Destructive */
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.96 0 0;
+    /* Borders: very subtle gold-tinted */
+    --border: 0.22 0.02 85;
+    --input: 0.13 0 0;
+    --ring: 0.73 0.13 85;
+
+    /* Charts */
+    --chart-1: 0.73 0.13 85;
+    --chart-2: 0.6 0.1 60;
+    --chart-3: 0.5 0.08 40;
+    --chart-4: 0.4 0.05 20;
+    --chart-5: 0.3 0.03 0;
+
+    /* Sidebar */
+    --sidebar: 0.1 0 0;
+    --sidebar-foreground: 0.96 0 0;
+    --sidebar-primary: 0.73 0.13 85;
+    --sidebar-primary-foreground: 0.085 0 0;
+    --sidebar-accent: 0.145 0 0;
+    --sidebar-accent-foreground: 0.73 0.13 85;
+    --sidebar-border: 0.22 0.02 85;
+    --sidebar-ring: 0.73 0.13 85;
+
+    /* Custom ArtExpress tokens */
+    --gold: 0.73 0.13 85;
+    --gold-dim: 0.62 0.11 80;
+    --gold-bright: 0.8 0.14 87;
+    --near-black: 0.085 0 0;
+    --surface-1: 0.1 0 0;
+    --surface-2: 0.115 0 0;
+    --surface-3: 0.145 0 0;
+    --text-primary: 0.96 0 0;
+    --text-muted: 0.6 0 0;
+    --text-dimmer: 0.45 0 0;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "GeneralSans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Playfair Display", Georgia, serif;
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: "Playfair Display", Georgia, serif;
+  }
+  .font-sans-ui {
+    font-family: "GeneralSans", sans-serif;
+  }
+  .text-gold {
+    color: oklch(var(--gold));
+  }
+  .text-gold-dim {
+    color: oklch(var(--gold-dim));
+  }
+  .bg-gold {
+    background-color: oklch(var(--gold));
+  }
+  .bg-surface-1 {
+    background-color: oklch(var(--surface-1));
+  }
+  .bg-surface-2 {
+    background-color: oklch(var(--surface-2));
+  }
+  .bg-surface-3 {
+    background-color: oklch(var(--surface-3));
+  }
+  .border-gold {
+    border-color: oklch(var(--gold));
+  }
+  .border-gold-dim {
+    border-color: oklch(var(--gold-dim));
+  }
+  .gold-frame {
+    border: 2px solid oklch(var(--gold));
+    box-shadow: 0 0 0 6px oklch(var(--surface-1)), 0 0 0 8px
+      oklch(var(--gold-dim) / 0.4), inset 0 0 20px oklch(0 0 0 / 0.3);
+  }
+  .gold-glow {
+    box-shadow: 0 0 30px oklch(var(--gold) / 0.15), 0 0 60px
+      oklch(var(--gold) / 0.05);
+  }
+  .card-hover {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s
+      ease;
+  }
+  .card-hover:hover {
+    border-color: oklch(var(--gold-bright));
+    box-shadow: 0 0 20px oklch(var(--gold) / 0.2);
+  }
+  .section-divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      oklch(var(--gold)),
+      transparent
+    );
+    margin: 0 auto;
+  }
+  .vignette {
+    background: radial-gradient(
+      ellipse at center,
+      transparent 50%,
+      oklch(0 0 0 / 0.5) 100%
+    );
+  }
+}
